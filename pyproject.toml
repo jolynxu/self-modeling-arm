@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-model-arm"
+version = "0.1.0"
+description = "A simulated robot arm that learns a model of its own body from camera images"
+requires-python = ">=3.11"
+dependencies = ["mujoco>=3.2", "numpy", "pillow", "torch"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+self_model_arm = ["*.xml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

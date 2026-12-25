@@ -1,0 +1,39 @@
+<!-- Two-joint planar arm. It moves in the x-z plane, and the camera looks straight at that plane.
+     Units: metres, kilograms, radians. -->
+<mujoco model="planar_arm">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <visual>
+    <global offwidth="640" offheight="640"/>
+    <headlight ambient="0.5 0.5 0.5" diffuse="0.5 0.5 0.5" specular="0 0 0"/>
+  </visual>
+  <default>
+    <joint type="hinge" axis="0 -1 0" damping="0.15"/>
+    <!-- contype/conaffinity 0: parts pass through each other, so every pose is reachable. -->
+    <geom contype="0" conaffinity="0" density="500"/>
+    <position kp="15" forcerange="-5 5"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 -1 1" dir="0 1 -1"/>
+    <geom name="wall" type="plane" pos="0 0.2 0" euler="1.5708 0 0" size="1 1 0.1" rgba="0.95 0.95 0.95 1"/>
+    <!-- Camera at y = -0.9, looking along +y. In the image, +x is right and +z is up. -->
+    <camera name="side" pos="0 -0.9 0" xyaxes="1 0 0 0 0 1" fovy="45"/>
+
+    <body name="upper_arm" pos="0 0 0">
+      <joint name="shoulder" range="-3.1416 3.1416" limited="true"/>
+      <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.012" rgba="0.15 0.25 0.45 1"/>
+      <body name="forearm" pos="0.15 0 0">
+        <joint name="elbow" range="-2.6 2.6" limited="true"/>
+        <geom type="capsule" fromto="0 0 0 0.12 0 0" size="0.010" rgba="0.30 0.50 0.70 1"/>
+        <geom name="tip_marker" type="sphere" pos="0.12 0 0" size="0.016" rgba="1 0.1 0.1 1"/>
+        <site name="tip" pos="0.12 0 0"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="shoulder_servo" joint="shoulder" ctrlrange="-3.1416 3.1416"/>
+    <position name="elbow_servo" joint="elbow" ctrlrange="-2.6 2.6"/>
+  </actuator>
+</mujoco>
